@@ -1,9 +1,10 @@
 id: ed32b115-5001-43a7-a2bb-f53026db4d97
 name: Pure Failed Login
-version: 1.0.0
+version: 1.0.2
 kind: NRT
-description: Detect failed login attacks and delete user
+description: Identifies ten or more failed login attempts for an account on an array.
 severity: High
+status: Available
 tactics:
 - CredentialAccess
 relevantTechniques:
@@ -19,14 +20,12 @@ query: |-
   | mv-expand Rlog
   | extend PureLogType = ParsedLog[0], PureProcessID = ParsedLog[1], PureArrayName = ParsedLog[2], PureController = ParsedLog[3], PureInterface = ParsedLog[4], PureLogin = ParsedLog [5], PureLocation = ParsedLog [6], PureSublocation = ParsedLog [7], PureAction = Rlog [0], PureMethod = Rlog [1], PureResult = Rlog [2], PureDescription = Rlog [3]
   | project-away ResidueLog, Rlog, ParsedLog
-  | summarize count() by tostring(PureLogin), tostring(PureArrayName), HostIP
+  | summarize count() by PureLogin = tostring(PureLogin), tostring(PureArrayName), HostIP
   | where count_ >= 10
 suppressionDuration: 5h
 suppressionEnabled: false
 eventGroupingSettings:
   aggregationKind: SingleAlert
-alertDetailsOverride:
-  alertDynamicProperties: []
 entityMappings:
 - entityType: IP
   fieldMappings:
@@ -47,7 +46,4 @@ incidentConfiguration:
     reopenClosedIncident: false
     lookbackDuration: PT5H
     matchingMethod: AllEntities
-    groupByEntities: []
-    groupByAlertDetails: []
-    groupByCustomDetails: []
 

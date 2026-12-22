@@ -1,9 +1,10 @@
 id: a8130dcc-3617-41c0-a7ac-5f352bcfffaf
 name: External Fabric Module XFM1 is unhealthy
-version: 1.0.0
+version: 1.0.2
 kind: NRT
-description: External Fabric Module XFM1 is unhealthy
+description: Identifies when the External Fabric Module XFM1 is unhealthy.
 severity: High
+status: Available
 tactics:
 - Execution
 relevantTechniques:
@@ -37,8 +38,5 @@ incidentConfiguration:
     reopenClosedIncident: false
     lookbackDuration: 5h
     matchingMethod: AllEntities
-    groupByEntities: []
-    groupByAlertDetails: []
-    groupByCustomDetails: []
 eventGroupingSettings:
   aggregationKind: SingleAlert
